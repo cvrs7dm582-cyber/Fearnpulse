@@ -1,0 +1,21 @@
+# Fearnpulse 2.1 - automatisk ukentlig oppdatering
+
+Dette er en ferdig GitHub Actions-pakke. **Automatikken starter først etter at filene er lagt i et GitHub-repositorium.**
+
+## Oppsett
+1. Pakk ut ZIP-filen.
+2. Legg `index.html`, `update.py`, `rates_history.json`, `stock_history.json` og mappen `.github` i **roten av samme GitHub-repositorium**. Behold mappestrukturen, særlig `.github/workflows/fearnpulse-weekly.yml`.
+3. GitHub: **Settings > Pages > Build and deployment > Deploy from a branch**, velg standardgrenen og `/ (root)`, og lagre.
+4. GitHub: **Settings > Actions > General > Workflow permissions**: tillat at Actions skriver til repositoriet (Read and write permissions), dersom tilgjengelig.
+5. GitHub: **Actions > Fearnpulse weekly charts > Run workflow** for å teste.
+6. Sjekk **Actions** for feil og åpne GitHub Pages-adressen til repositoriet.
+
+## Hva oppdateres?
+- **Frontline (FRO.OL)**: henter opptil 12 måneders daglige sluttkurser i NOK fra Yahoo Finance, via et uoffisielt API. Dersom API-et feiler, beholdes gamle data.
+- **Fraktrater**: leser `Frontline_indikator.html` i repositoriets rot hvis filen er oppdatert av din eksisterende jobb. Scriptet leser rapportdato og 1-års timecharterrater for VLCC/Suezmax/Aframax. Uten denne filen eller ved uventet format beholdes gamle data.
+- **Kjøretid**: hver fredag 19:23 UTC, og manuelt ved behov. GitHub kan forsinke kjøringer.
+
+## Viktig om eksisterende Fearnpulse
+Den eksisterende Python-jobben og dens kildefiler er ikke med i denne pakken. For automatisk oppdatering av fraktratene må den jobben **først skrive `Frontline_indikator.html` til samme repositorium**. Dersom rapporten lages i en undermappe, må banen i `update.py` tilpasses. Dette er en kobling mot rapportfilen, ikke en ny selvstendig fraktrateinnhenter.
+
+Ikke legg ZIP-filen som én fil på GitHub. Pakk ut og last opp innholdet med mappestruktur. Dette oppsettet endrer ikke filer på din lokale PC automatisk. Åpne den publiserte GitHub Pages-siden for oppdaterte tall.
