@@ -94,7 +94,7 @@ def main():
  except Exception as e:print('Stock feed unavailable, retained old data:',e)
  try:
   fresh=rates_from_existing()
-  if fresh:rates=merge(rates,fresh);save('rates_history.json',rates)
+          if fresh:rates=merge(fresh,rates);save('rates_history.json',rates)
   print('Rate rows:',len(rates))
  except Exception as e:print('Rate parser failed:',e)
  page=(ROOT/'index.html').read_text(encoding='utf8')
